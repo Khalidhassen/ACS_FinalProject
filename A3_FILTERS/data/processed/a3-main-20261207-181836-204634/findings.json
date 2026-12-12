@@ -1,0 +1,114 @@
+{
+  "profile_goal_miss_trial_rows": 6,
+  "distinct_missed_populations": 2,
+  "missed_populations": [
+    {
+      "filter": "xor",
+      "n_spec": 1000000,
+      "bits": 10,
+      "repeat": 2,
+      "seed": 835332056714705079,
+      "false_positives": 2041,
+      "negative_queries": 2000000,
+      "fpr": 0.0010205,
+      "goal": 0.001,
+      "fpr_wilson_low": 0.000977197597846082,
+      "fpr_wilson_high": 0.0010657192076738735
+    },
+    {
+      "filter": "xor",
+      "n_spec": 10000000,
+      "bits": 10,
+      "repeat": 2,
+      "seed": 835332056714705079,
+      "false_positives": 2007,
+      "negative_queries": 2000000,
+      "fpr": 0.0010035,
+      "goal": 0.001,
+      "fpr_wilson_low": 0.0009605672897757951,
+      "fpr_wilson_high": 0.001048349581048835
+    }
+  ],
+  "lookup_initial_insert_failures": 0,
+  "max_xor_build_attempts": 1,
+  "timer_baseline_p99_range_ns": [
+    15,
+    43
+  ],
+  "lookup_p99_range_ns": [
+    45,
+    655
+  ],
+  "bloom_main_goal_misses": 0,
+  "full_coverage_main_trials": 670,
+  "session": {
+    "session": "20261207-181836-204634",
+    "stage": "main",
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+    "threads": 1,
+    "pinned_guest_cpu": 0,
+    "allowed_guest_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "placement": "One guest CPU, no verified physical P/E/SMT identity; host DVFS and temperature uncontrolled.",
+    "seed_policy": "Five fixed predeclared pseudo-random input/hash seeds, same seed across cases in a repeat. These are separate filter populations, not five reuses of one unchanged filter.",
+    "comparison": "Profile goal and Bloom constructor sizing target are separate fields. Fingerprint widths determine XOR/Cuckoo accuracy; their target argument is a label.",
+    "cgroups_before": [
+      {
+        "path": "/sys/fs/cgroup/non-systemd",
+        "cpu.max": "max 100000",
+        "cpu.stat": "usage_usec 1054893267\nuser_usec 1004513006\nsystem_usec 50380261\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "cpuset.cpus.effective": "0-19"
+      },
+      {
+        "path": "/sys/fs/cgroup",
+        "cpu.max": "max 100000",
+        "cpu.stat": "usage_usec 1642617742\nuser_usec 1448202316\nsystem_usec 194415426\nnice_usec 20784000\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "cpuset.cpus.effective": "0-19"
+      }
+    ],
+    "guest_available_bytes": 7264190464,
+    "timing": "Unchanged pilot driver: separate build, bulk lookup, raw instrumented query samples/baseline, dynamic insertion/deletion phases. Samples are never baseline-subtracted.",
+    "correctness": "All accepted members verified before lookup and after update phases. Initial/pressure insertion failures retained; accepted-set PASS does not mean all attempts succeeded."
+  },
+  "environment": {
+    "uname.txt": "Linux ASUS-TUF 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux\n",
+    "lscpu.txt": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  20\nOn-line CPU(s) list:                     0-19\nVendor ID:                               GenuineIntel\nModel name:                              12th Gen Intel(R) Core(TM) i7-12700H\nCPU family:                              6\nModel:                                   154\nThread(s) per core:                      2\nCore(s) per socket:                      10\nSocket(s):                               1\nStepping:                                3\nBogoMIPS:                                5376.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni vnmi umip waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize ibt flush_l1d arch_capabilities\nVirtualization:                          VT-x\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               480 KiB (10 instances)\nL1i cache:                               320 KiB (10 instances)\nL2 cache:                                12.5 MiB (10 instances)\nL3 cache:                                24 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-19\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Mitigation; Clear Register File\nVulnerability Retbleed:                  Mitigation; Enhanced IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+    "os-release.txt": "PRETTY_NAME=\"Ubuntu 22.04.3 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.3 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n",
+    "build_flags.txt": "g++ -std=c++17 -O3 -march=native -Wall -Wextra -Wpedantic \n",
+    "compiler.txt": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+  },
+  "power": {
+    "before": "2026-12-07T18:18:36.5651428-05:00\nPower Scheme GUID: 27fa6203-3987-4dcc-918d-748559d549ec  (Performance)",
+    "after": "2026-12-07T18:33:35.1483709-05:00\nPower Scheme GUID: 27fa6203-3987-4dcc-918d-748559d549ec  (Performance)"
+  },
+  "figures": [
+    "space_accuracy",
+    "lookup_mix",
+    "lookup_tails",
+    "size_build",
+    "fingerprints",
+    "dynamic_updates",
+    "dynamic_failures",
+    "bloom_sizing"
+  ]
+}

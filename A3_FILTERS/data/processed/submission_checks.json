@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "main_trials": 670,
+  "pilot_trials": 66,
+  "main_raw_files_hashed": 837,
+  "pilot_raw_files_hashed": 125,
+  "packaged_markdown_links": "PASS",
+  "original_archive_bytes": "PASS",
+  "frozen_collection_code": "PASS",
+  "tamper_rejection": "PASS",
+  "missing_trial_rejection": "PASS",
+  "figures": {
+    "PNG": 8,
+    "SVG": 8
+  },
+  "note": "Final archive analysis verified separately after ZIP extraction. All timing data are from the user laptop; preparation results excluded."
+}

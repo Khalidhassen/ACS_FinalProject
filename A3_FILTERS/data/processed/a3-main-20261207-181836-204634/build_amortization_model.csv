@@ -1,0 +1,4 @@
+n,goal,negative_percent,bloom_build_seconds,xor_build_seconds,bloom_lookup_ns,xor_lookup_ns,modeled_queries_to_amortize_extra_xor_build,caveat
+1000000,0.01,90,0.013552834,0.112809152,23.194806666666665,14.12847108108108,10947787.78736207,Additive model using medians and warm reused queries; different achieved FPRs. Not an end-to-end measured break-even.
+5000000,0.01,90,0.086199655,0.909847289,26.155805000000004,16.03994333333333,81421401.4723082,Additive model using medians and warm reused queries; different achieved FPRs. Not an end-to-end measured break-even.
+10000000,0.01,90,0.284248019,2.187400173,33.09094631578947,30.676856363636368,788351797.8700808,Additive model using medians and warm reused queries; different achieved FPRs. Not an end-to-end measured break-even.

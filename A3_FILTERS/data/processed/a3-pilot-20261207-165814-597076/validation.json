@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "stage": "pilot",
+  "conditions": 33,
+  "trials": 66,
+  "raw_files_hashed": 125,
+  "python_reference_cases": 42,
+  "dynamic_cases": 9,
+  "invalid_input_checks": 13,
+  "note": "Accepted-set correctness passed. Rejected Cuckoo insertions are retained, not silently labeled successful builds. Latency samples are uncorrected."
+}

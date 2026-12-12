@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "stage": "main",
+  "conditions": 134,
+  "trials": 670,
+  "raw_files_hashed": 837,
+  "base_python_reference_cases": 42,
+  "additional_python_reference_cases": 24,
+  "dynamic_reference_cases": 9,
+  "invalid_input_checks": 13,
+  "note": "Five seed populations in main. Wilson intervals are per trial under a query-count binomial model. Accepted-set PASS does not mean all inserts succeeded; latency is instrumented and uncorrected.",
+  "archive_sha256": "3ded781508299c782209d2bd165bf72973833ad104669a32b33d84e7b12a7a8c",
+  "pilot_validation": {
+    "status": "PASS",
+    "stage": "pilot",
+    "conditions": 33,
+    "trials": 66,
+    "raw_files_hashed": 125,
+    "python_reference_cases": 42,
+    "dynamic_cases": 9,
+    "invalid_input_checks": 13,
+    "note": "Accepted-set correctness passed. Rejected Cuckoo insertions are retained, not silently labeled successful builds. Latency samples are uncorrected."
+  }
+}
