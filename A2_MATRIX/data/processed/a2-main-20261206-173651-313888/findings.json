@@ -1,0 +1,155 @@
+{
+  "crossovers": [
+    {
+      "m": 256,
+      "k": 256,
+      "n": 256,
+      "lower_actual_density": 0.750335693359375,
+      "upper_actual_density": 1,
+      "lower_requested_density": 0.75,
+      "upper_requested_density": 1,
+      "lower_ranges_overlap": false,
+      "upper_ranges_overlap": false,
+      "basis": "Adjacent sampled median crossing; not an exact interpolated threshold or confidence interval."
+    },
+    {
+      "m": 768,
+      "k": 768,
+      "n": 768,
+      "lower_actual_density": 0.7506900363498263,
+      "upper_actual_density": 1,
+      "lower_requested_density": 0.75,
+      "upper_requested_density": 1,
+      "lower_ranges_overlap": true,
+      "upper_ranges_overlap": false,
+      "basis": "Adjacent sampled median crossing; not an exact interpolated threshold or confidence interval."
+    },
+    {
+      "m": 1024,
+      "k": 768,
+      "n": 128,
+      "lower_actual_density": 0.7507756551106771,
+      "upper_actual_density": 1,
+      "lower_requested_density": 0.75,
+      "upper_requested_density": 1,
+      "lower_ranges_overlap": false,
+      "upper_ranges_overlap": true,
+      "basis": "Adjacent sampled median crossing; not an exact interpolated threshold or confidence interval."
+    }
+  ],
+  "reference": [
+    {
+      "threads": 1,
+      "useful_bandwidth_gb_s": 20.579491908005146,
+      "empirical_nonfma_gflops": 68.49106038322702
+    },
+    {
+      "threads": 14,
+      "useful_bandwidth_gb_s": 26.679642739175602,
+      "empirical_nonfma_gflops": 413.91572032920095
+    }
+  ],
+  "zero_nnz_size_conditions": [
+    {
+      "m": 16,
+      "k": 16,
+      "n": 16,
+      "threads": 1,
+      "algorithm": "csr",
+      "nnz": 0,
+      "actual_density": 0,
+      "useful_working_bytes": 2184,
+      "model_flops_per_useful_byte": 0.0,
+      "achieved_gflops": 0.0,
+      "model_reference_gflops": 0.0,
+      "fraction_of_model_reference": "",
+      "interpretation": "empty A: exclude from FLOP plots"
+    },
+    {
+      "m": 16,
+      "k": 16,
+      "n": 16,
+      "threads": 14,
+      "algorithm": "csr",
+      "nnz": 0,
+      "actual_density": 0,
+      "useful_working_bytes": 2184,
+      "model_flops_per_useful_byte": 0.0,
+      "achieved_gflops": 0.0,
+      "model_reference_gflops": 0.0,
+      "fraction_of_model_reference": "",
+      "interpretation": "empty A: exclude from FLOP plots"
+    }
+  ],
+  "session": {
+    "session": "20261206-173651-313888",
+    "stage": "main",
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+    "originally_allowed_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "selected_guest_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "physical_topology_caveat": "Up to 14 workers matches the laptop physical-core count, but WSL guest IDs are not verified physical-core assignments or P/E/SMT placement.",
+    "input_seed_policy": "Seed 4320 fixed across timing repeats; repetition variation measures timing noise, not variation among independent random matrices.",
+    "matrix_timing": "Two warm-up multiplies; kernel includes zeroing output and OpenMP team/barrier overhead; conversion/reference/input generation excluded.",
+    "probe_timing": "One warm-up pass; large temporal-store streaming add and independent-register AVX2 multiply/add, both non-FMA.",
+    "cgroups_before": [
+      {
+        "path": "/sys/fs/cgroup/non-systemd",
+        "cpu.max": "max 100000",
+        "cpu.stat": "usage_usec 31812602\nuser_usec 26038093\nsystem_usec 5774508\nnice_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "cpuset.cpus.effective": "0-19"
+      },
+      {
+        "path": "/sys/fs/cgroup",
+        "cpu.max": "max 100000",
+        "cpu.stat": "usage_usec 386329607\nuser_usec 323647818\nsystem_usec 62681788\nnice_usec 10632000\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "cpuset.cpus.effective": "0-19"
+      }
+    ]
+  },
+  "figure_files": [
+    "density_break_even.png",
+    "simd_threading.png",
+    "working_set.png",
+    "layout.png",
+    "tiling.png",
+    "structure.png",
+    "conversion_amortization.png",
+    "roofline.png"
+  ]
+}

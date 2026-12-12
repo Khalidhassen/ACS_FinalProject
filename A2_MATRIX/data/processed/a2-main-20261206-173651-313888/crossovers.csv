@@ -1,0 +1,4 @@
+m,k,n,lower_actual_density,upper_actual_density,lower_requested_density,upper_requested_density,lower_ranges_overlap,upper_ranges_overlap,basis
+256,256,256,0.750335693359375,1,0.75,1,False,False,Adjacent sampled median crossing; not an exact interpolated threshold or confidence interval.
+768,768,768,0.7506900363498263,1,0.75,1,True,False,Adjacent sampled median crossing; not an exact interpolated threshold or confidence interval.
+1024,768,128,0.7507756551106771,1,0.75,1,False,True,Adjacent sampled median crossing; not an exact interpolated threshold or confidence interval.

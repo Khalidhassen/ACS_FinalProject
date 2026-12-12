@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "trials": 88,
+  "conditions": 44,
+  "independent_selftest_cases": 336,
+  "raw_files_hashed": 158,
+  "note": "Pilot only: no full-study completion or grade claim."
+}

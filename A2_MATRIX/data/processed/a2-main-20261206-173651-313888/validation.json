@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "stage": "main",
+  "matrix_conditions": 257,
+  "matrix_trials": 1285,
+  "probe_trials": 20,
+  "raw_files_hashed": 1606,
+  "independent_matrix_selftests": 336,
+  "note": "Descriptive timing repeats; sampled large-output reference is not exhaustive. Guest pinning is not physical-core pinning.",
+  "archive_sha256": "67debb1cb7f079dc75e215456afefae1fb2ca5a6ae7ff94b1314828fb7524959"
+}

@@ -1,0 +1,8 @@
+* text=auto
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+data/raw/** -text
+*.zip -text
+*.png -text
