@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "main_trials": 90,
+  "conditions": 18,
+  "repeats": 5,
+  "fixed_iterations": 2186110112,
+  "source_hashes_verified": 3,
+  "notes": [
+    "Trials are from one WSL session; no physical-core/SMT placement guarantee.",
+    "Benchmark and cgroup accounting windows differ.",
+    "No hardware cycles or CPU frequency inferred from CPU-time ratios.",
+    "Small end-period quota overshoots are retained, not flagged as quota failure."
+  ]
+}
