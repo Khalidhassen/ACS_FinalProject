@@ -96,7 +96,7 @@ The raw main and pilot ZIPs, source snapshots, exact commands, environment recor
 
 ## Rubric and AI-use summary
 
-The project covers two mechanisms, their factorial interaction, a measured failure/negative case, correctness checks, OS accounting evidence, repeated controlled measurements, and reproducible analysis. The detailed 100-point rubric mapping is in [RUBRIC-COVERAGE.md](RUBRIC-COVERAGE.md); it describes evidence, not a predicted grade.
+The project covers two mechanisms, their factorial interaction, a measured failure/negative case, correctness checks, OS accounting evidence, repeated controlled measurements, and reproducible analysis. The detailed 100-point rubric mapping is in [RUBRIC-COVERAGE.md](RUBRIC-COVERAGE.md);
 
 I ran the experiments on my laptop and supplied the original output. ChatGPT/Codex generated most implementation, collection, checking, analysis, and draft prose. I do not claim independently authored validators. See [AI-USE.md](AI-USE.md).
 
