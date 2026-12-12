@@ -1,0 +1,8 @@
+{
+  "revision": 3,
+  "reason": "Use POSIX counting semaphores for ready/start/done coordination; remove application condition-variable waits and retain strict race checks.",
+  "version1_runtime_sha256": "15710abc400da3e11e3b131452d8fd5eaf306b832e84a5f22500eea17e3f74a5",
+  "version2_runtime_sha256": "531ced4709033afd2b52ed8864067b17b239f20868d8cdadfab96a4af7f16ea4",
+  "version3_runtime_sha256": "ddbded89d7b5888d20d0bb7b1bd2c8ec034731ec1d0380318f573de19d1d9e1e",
+  "history": "Original pilot and revision-2 source preserved; no completed main data exist from those failed main launches."
+}

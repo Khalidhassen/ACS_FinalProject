@@ -1,0 +1,2384 @@
+khalid@ASUS-TUF:~/track-a/A4_CONCURRENCY$ python3 -m zipfile -e \
+  /mnt/c/Users/Khali/Downloads/A4_Main_Study.zip \
+  "$HOME/track-a"
+khalid@ASUS-TUF:~/track-a/A4_CONCURRENCY$ cd ~/track-a/A4_CONCURRENCY
+bash scripts/run_main_a4.sh
+Built A4 benchmark, unit checks, ASan/UBSan, PMU probe; recorded TSan build outcome.
+Native and ASan/UBSan stress/reference checks passed.
+Traceback (most recent call last):
+  File "/home/khalid/track-a/A4_CONCURRENCY/scripts/selftest_main_a4.py", line 39, in <module>
+    if __name__=='__main__':main()
+  File "/home/khalid/track-a/A4_CONCURRENCY/scripts/selftest_main_a4.py", line 7, in main
+    base();tests=json.loads((P/'bin/selftest.json').read_text());allowed=sorted(os.sched_getaffinity(0))
+  File "/home/khalid/track-a/A4_CONCURRENCY/scripts/selftest_a4.py", line 160, in main
+    require(r.returncode==0 and 'ERROR SUMMARY: 0 errors' in r.stderr,'Helgrind reported an error or failed:\n'+r.stderr)
+  File "/home/khalid/track-a/A4_CONCURRENCY/scripts/selftest_a4.py", line 8, in require
+    if not ok:raise RuntimeError(message)
+RuntimeError: Helgrind reported an error or failed:
+==140119== Helgrind, a thread error detector
+==140119== Copyright (C) 2007-2017, and GNU GPL'd, by OpenWorks LLP et al.
+==140119== Using Valgrind-3.18.1 and LibVEX; rerun with -h for copyright info
+==140119== Command: /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #4 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #4: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #3 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #3: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #5 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #5: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #2 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #2: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #9 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #9: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #6 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #6: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #7 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #7: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #8 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #8: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #13 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #13: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #12 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #12: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #10 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #10: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #11 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #11: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #15 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #15: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #14 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #14: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #17 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #17: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #16 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #16: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #21 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #21: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #19 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #19: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #20 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #20: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #18 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #18: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #23 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #23: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #22 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #22: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #24 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #24: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #25 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #25: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #27 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #27: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #26 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #26: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #29 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #29: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #28 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #28: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #32 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #32: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #33 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #33: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #31 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #31: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #30 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #30: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #37 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #37: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #34 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #34: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #35 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #35: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #36 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #36: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #40 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #40: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #39 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #39: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #38 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #38: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #41 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #41: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #42 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x11065B: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #42: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #43 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x11065B: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #43: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #45 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x11065B: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #45: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #44 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x11065B: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #44: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #46 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1107CB: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #46: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #49 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1107CB: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #49: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #47 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1107CB: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #47: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #48 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1107CB: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #48: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #51 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x110878: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #51: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #50 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x110878: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #50: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #52 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x110878: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #52: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #53 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x110878: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #53: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #57 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #57: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #55 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #55: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #56 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #56: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #54 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #54: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #58 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #58: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #60 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #60: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #59 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #59: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #61 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #61: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #62 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #62: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #65 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #65: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #63 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #63: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #64 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #64: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #68 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #68: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #67 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #67: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #69 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #69: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #66 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #66: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #71 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #71: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #70 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #70: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #73 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #73: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #72 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #72: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #76 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #76: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #74 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #74: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #77 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #77: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #75 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #75: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #78 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #78: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #79 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #79: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #81 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #81: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #80 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #80: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #83 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #83: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #82 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #82: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #85 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #85: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #84 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #84: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #86 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #86: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #87 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #87: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #89 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #89: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #88 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D617: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #88: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #90 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #90: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #91 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #91: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #92 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #92: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #93 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1118C7: shared(unsigned long, unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D957: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #93: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #95 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x11065B: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #95: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #94 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x11065B: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #94: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #97 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x11065B: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #97: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #96 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x11065B: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #96: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #101 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1107CB: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #101: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #98 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1107CB: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #98: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #100 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1107CB: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #100: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #99 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x1107CB: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #99: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119==
+==140119== More than 100 errors detected.  Subsequent errors
+==140119== will still be recorded, but in less detail than before.
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #104 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x110878: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #104: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #103 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x110878: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #103: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #105 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x110878: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #105: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119== ---Thread-Announcement------------------------------------------
+==140119==
+==140119== Thread #102 was created
+==140119==    at 0x4BD9A03: clone (clone.S:76)
+==140119==    by 0x4BDA8FE: __clone_internal (clone-internal.c:83)
+==140119==    by 0x4B485F8: create_thread (pthread_create.c:295)
+==140119==    by 0x4B4911F: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==140119==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4944328: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x11386E: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x110878: contenders(unsigned long) (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x10D97D: main (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==
+==140119== ----------------------------------------------------------------
+==140119==
+==140119== Thread #102: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==140119==    at 0x48515C6: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x1123B1: a4::parallel(std::vector<int, std::allocator<int> > const&, std::function<void (unsigned long)> const&)::{lambda()#2}::operator()() const (in /home/khalid/track-a/A4_CONCURRENCY/bin/a4_unit)
+==140119==    by 0x4944252: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+==140119==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==140119==    by 0x4B489E2: start_thread (pthread_create.c:442)
+==140119==    by 0x4BD9A13: clone (clone.S:100)
+==140119==
+==140119==
+==140119== Use --history-level=approx or =none to gain increased speed, at
+==140119== the cost of reduced accuracy of conflicting-access information
+==140119== For lists of detected and suppressed errors, rerun with: -s
+==140119== ERROR SUMMARY: 104 errors from 104 contexts (suppressed: 111353 from 162)
+
+khalid@ASUS-TUF:~/track-a/A4_CONCURRENCY$

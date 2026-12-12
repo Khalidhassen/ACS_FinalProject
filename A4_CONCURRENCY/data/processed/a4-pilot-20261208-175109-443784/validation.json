@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "stage": "pilot",
+  "conditions": 48,
+  "trials": 96,
+  "raw_files_hashed": 181,
+  "race_detector": {
+    "tsan_build": "PASS",
+    "tsan_exit_code": 0,
+    "status": "PASS_TSAN"
+  },
+  "sequential_oracles": 56,
+  "linearizable_histories": 32,
+  "counter_layout_checks": 9,
+  "note": "Pilot fixed seed, two timing repeats. Batch timers include release/completion coordination; tails instrumented and uncorrected. PMU probe is capability evidence only."
+}

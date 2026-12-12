@@ -1,0 +1,7 @@
+{
+  "revision": 2,
+  "reason": "Notify while holding the gate mutex to avoid Helgrind dubious notification warnings; no race checks disabled.",
+  "old_runtime_sha256": "15710abc400da3e11e3b131452d8fd5eaf306b832e84a5f22500eea17e3f74a5",
+  "new_runtime_sha256": "531ced4709033afd2b52ed8864067b17b239f20868d8cdadfab96a4af7f16ea4",
+  "pilot_version": "Original runtime and scripts preserved under legacy/pilot and inside the byte-preserved pilot ZIP; pilot and main results must remain separate."
+}

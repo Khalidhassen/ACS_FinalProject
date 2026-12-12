@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "stage": "main",
+  "conditions": 165,
+  "trials": 825,
+  "raw_files_hashed": 1045,
+  "base_race_detector": {
+    "tsan_build": "PASS",
+    "tsan_exit_code": 66,
+    "status": "PASS_HELGRIND",
+    "reason": "TSan runtime could not initialize; original diagnostic preserved",
+    "helgrind_exit_code": 0
+  },
+  "extended_race_detector": {
+    "tsan_build": "PASS",
+    "tsan_exit_code": 66,
+    "status": "PASS_HELGRIND",
+    "reason": "Extended TSan runtime initialization failed; diagnostic preserved",
+    "helgrind_exit_code": 0
+  },
+  "extended_stress_workers": 16,
+  "base_sequential_oracles": 56,
+  "main_seed_oracles": 70,
+  "base_histories": 32,
+  "main_seed_histories": 20,
+  "distinct_trace_groups_paired": 375,
+  "independently_reconstructed_full_trace_groups": 135,
+  "note": "Five table seeds; counters use timing repeats. Independent full traces: every small-size group and every larger first-seed single-worker mode. Other large traces paired across strategies. Batch coordination and timestamp overhead retained; PMU capability probe only.",
+  "supplemental_evidence": {
+    "race_logs_checked": [
+      {
+        "suite": "selftest.json",
+        "helgrind": "PASS; default suppressions retained",
+        "tsan": "UNAVAILABLE: runtime initialization, exit 66"
+      },
+      {
+        "suite": "main_selftest.json",
+        "helgrind": "PASS; default suppressions retained",
+        "tsan": "UNAVAILABLE: runtime initialization, exit 66"
+      }
+    ],
+    "pmu": "UNAVAILABLE; probe only, not measured zeros",
+    "coordinator": "v3_posix_semaphore_coordinator",
+    "power": "Performance before and after"
+  },
+  "main_archive_sha256": "ed4e44920f426474dec3b4fdc7dd849a7d59c64d455256d1e2822f94c893c84f",
+  "pilot_validation": {
+    "status": "PASS",
+    "stage": "pilot",
+    "conditions": 48,
+    "trials": 96,
+    "raw_files_hashed": 181,
+    "race_detector": {
+      "tsan_build": "PASS",
+      "tsan_exit_code": 0,
+      "status": "PASS_TSAN"
+    },
+    "sequential_oracles": 56,
+    "linearizable_histories": 32,
+    "counter_layout_checks": 9,
+    "note": "Pilot fixed seed, two timing repeats. Batch timers include release/completion coordination; tails instrumented and uncorrected. PMU probe is capability evidence only.",
+    "archive_sha256": "eeb5aa6f9a3aa9ba6b4570235f86783aa9ad997bbc87c4756e67c9db9a9c6475",
+    "source_version": "Original pilot snapshot; not coordinator revision 2"
+  },
+  "analysis_script_sha256": "432815be32fe38b1e2249ccaed4404c5479cbe5e1b7cf95b7c360469a6eeae4b",
+  "statistics": "Median and observed min\u2013max; five trials. Speedups/strategy ratios pair repeat/seed. No outlier removal.",
+  "cpu_accounting_limit": "Short-batch process CPU/wall ratios retained only as diagnostics, not physical utilization."
+}

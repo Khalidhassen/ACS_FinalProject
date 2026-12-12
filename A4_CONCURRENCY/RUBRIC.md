@@ -1,0 +1,16 @@
+# A4 requirement and rubric evidence
+
+This table maps the supplied A4 rubric to the submitted evidence. The weights total **130 points**. It describes coverage, not a predicted score or a guarantee of full credit.
+
+| Rubric area | Weight | Evidence in the project | Limits to retain |
+|---|---:|---|---|
+| Correct indexed structure and operations | 25 | `src/concurrent_table.hpp`: integer keys, fixed values, insert-if-absent, find, erase; one owning lock per bucket, checked snapshots, duplicate/collision tests; invariants and memory lifetime explained in REPORT.md and DESIGN.md | Fixed outer buckets; no concurrent global iteration or rehash API. Stress/history checks are bounded. |
+| Synchronization comparison | 25 | Global-mutex baseline and 64 lock stripes; identical table layout, paired input traces; four workloads, three key universes, five worker counts, throughput and own-baseline speedup | Guest worker IDs do not identify physical cores; successful mixed operations can differ with scheduling. |
+| Stress, race detection and false sharing | 20 | Native and ASan/UBSan tests; standard and extended Helgrind logs with zero errors, 16-worker stress, 126 Python oracle cases, 52 bounded histories; packed/padded atomics plus shared-address and one-worker controls | Main TSan initialization failed; Helgrind uses default suppressions. Leak checking disabled. No exhaustive proof or HITM counts. |
+| Experimental rigor | 20 | 165 conditions × five repeats =825 trials; predeclared table seeds, shuffled condition order, calibrated work, warmup, fresh tables, CPU affinity, power/cgroup/environment evidence, raw byte/source hashes, raw samples/baselines and regeneration script | Windows host temperature/frequency/load and physical P/E/SMT placement not controlled. Fresh-batch measurements do not establish long-running service behavior. |
+| Analysis and interpretation | 25 | Eight figures; throughput/scaling, p95/p99, hot keys, false sharing, negative small-N case, OS context switches, coordination reference and qualified Amdahl model; lecture connections in REPORT.md | PMU cycles/instructions/cache events unavailable; OS statistics are not replacements for hardware coherence counters. Model fractions are effective, not measured lock fractions. |
+| Report and AI disclosure | 15 | REPORT.md, README.md, AI-USE.md, this map, source/build/run/analyze scripts, dependency file, raw/processed data and figures | No lecture slide numbers or undocumented human authorship claims are invented. |
+
+The workload matrix includes lookup-only, successful fresh insert-only, update-heavy (20% find, 40% insert, 40% erase), and mixed 70% reads /30% attempted writes. Sizes are 10,000, 100,000 and 1,000,000 in key-universe/attempts-per-round terms. Workers are 1,2,4,8,16, within the 20-CPU guest allowance. Hot-key mixed access and the shared counter extend the mandatory comparisons.
+
+The missing PMU measurements are explicitly documented capability failures rather than silently omitted numeric columns. The successful Helgrind fallback addresses race-tool availability; it does not turn the unsuccessful main TSan run into a pass. Prior failures and pilot evidence remain separate from the final main session.
